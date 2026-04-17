@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class ArticleControllerOld extends Controller
+{
+    // CRUD
+    // R: Read : afficher la liste des articles
+    public function index(){ }
+    // afficher detail article
+    public function show(string $id){ }
+    // C : Create : afficher formulaire
+    public function create() { }
+    // store in DB
+    public function store(Request $request) { }
+    // U : edit : afficher formulaire
+    public function edit(string $id) { }
+    // update in DB
+    public function update(Request $request, string $id) { }
+    // D : delete : supprimer article
+    public function destroy(string $id) { }
+
+}
