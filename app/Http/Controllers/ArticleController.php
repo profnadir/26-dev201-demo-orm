@@ -12,7 +12,9 @@ class ArticleController extends Controller
      */
     public function index()
     {
-        $articles = Article::paginate(9); // collection
+        // select * from articles // req : 1
+        $articles = Article::with(['user'])->get(); // collection
+        //$articles = Article::paginate(9); // collection
         //dd($articles);
         //$articles = Article::where('title',"title1")->orderBy('author')->get(); // querybuilder
         //dd($articles);
