@@ -12,11 +12,11 @@ class ArticleController extends Controller
      */
     public function index()
     {
-        $articles = Article::simplePaginate(3); // collection
+        $articles = Article::paginate(9); // collection
         //dd($articles);
         //$articles = Article::where('title',"title1")->orderBy('author')->get(); // querybuilder
         //dd($articles);
-        return view('articles.index',compact('articles'));
+        return view('articles.index', compact('articles'));
     }
 
     /**
@@ -34,11 +34,17 @@ class ArticleController extends Controller
     {
         $validatedData = $request->validate([
             'title' => 'required',
-            'author' => 'required',
             'content' => 'required'
         ]);
 
-        Article::create($validatedData);
+        $request->user()->articles()->create($validatedData);
+
+
+        /* Article::create([
+            'title' => $validatedData['title'],
+            'content' => $validatedData['content'],
+            'user_id' => $request->user()->id,
+        ]); */
 
         /* $article = new Article();
 
@@ -48,7 +54,7 @@ class ArticleController extends Controller
 
         $article->save(); */
 
-        return redirect()->route('articles.index')->with('success','article created');
+        return redirect()->route('articles.index')->with('success', 'article created');
     }
 
     /**
@@ -56,7 +62,7 @@ class ArticleController extends Controller
      */
     public function show(Article $article)
     {
-        return view('articles.show',compact('article'));
+        return view('articles.show', compact('article'));
     }
 
     /**
@@ -64,7 +70,10 @@ class ArticleController extends Controller
      */
     public function edit(Article $article)
     {
-        return view('articles.edit',compact('article'));
+        if (auth()->user()->id !== $article->user_id) {
+            return redirect()->route('articles.index')->with('error', 'you are not authorized to edit this article');
+        }
+        return view('articles.edit', compact('article'));
     }
 
     /**
@@ -72,16 +81,18 @@ class ArticleController extends Controller
      */
     public function update(Request $request, Article $article)
     {
+        if (auth()->user()->id !== $article->user_id) {
+            return redirect()->route('articles.index')->with('error', 'you are not authorized to edit this article');
+        }
+
         $validatedData = $request->validate([
             'title' => 'required',
-            'author' => 'required',
             'content' => 'required'
         ]);
 
         $article->update($validatedData);
 
-        return redirect()->route('articles.index')->with('success','article updated');
-
+        return redirect()->route('articles.index')->with('success', 'article updated');
     }
 
     /**
@@ -89,7 +100,11 @@ class ArticleController extends Controller
      */
     public function destroy(Article $article)
     {
+        if (auth()->user()->id !== $article->user_id) {
+            return redirect()->route('articles.index')->with('error', 'you are not authorized to edit this article');
+        }
+
         $article->delete();
-        return redirect()->route('articles.index')->with('success','article deleted');
+        return redirect()->route('articles.index')->with('success', 'article deleted');
     }
 }

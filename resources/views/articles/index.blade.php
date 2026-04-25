@@ -45,10 +45,12 @@
                                         <div class="text-sm text-gray-900">{{ $article->title }}</div>
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-900">{{ $article->author }}</div>
+                                        <div class="text-sm text-gray-900">
+                                            {{ request()->user()->id == $article->user->id ? 'Me' : $article->user->name }}
+                                        </div>
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                       {{--  <a href="{{ route('articles.show', $article) }}">Show</a>
+                                        {{--  <a href="{{ route('articles.show', $article) }}">Show</a>
                                         <a href="{{ route('articles.edit', $article) }}">Edit</a>
                                         <form action="{{ route('articles.destroy',$article) }}" method="post">
                                             @method('DELETE')
@@ -58,15 +60,18 @@
 
                                         <a href="{{ route('articles.show', $article) }}"
                                             class="text-indigo-600 hover:text-indigo-900">Voir</a>
-                                        <a href="{{ route('articles.edit', $article) }}"
-                                            class="text-indigo-600 hover:text-indigo-900 ml-2">Modifier</a>
-                                        <form action="{{ route('articles.destroy', $article) }}" method="POST"
-                                            class="inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit"
-                                                class="text-red-600 hover:text-red-900 ml2">Supprimer</button>
-                                        </form>
+                                            
+                                        @if (request()->user()->id == $article->user_id)
+                                            <a href="{{ route('articles.edit', $article) }}"
+                                                class="text-indigo-600 hover:text-indigo-900 ml-2">Modifier</a>
+                                            <form action="{{ route('articles.destroy', $article) }}" method="POST"
+                                                class="inline">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit"
+                                                    class="text-red-600 hover:text-red-900 ml2">Supprimer</button>
+                                            </form>
+                                        @endif
                                     </td>
                                 </tr>
                             @endforeach

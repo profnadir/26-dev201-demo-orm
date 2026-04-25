@@ -42,4 +42,10 @@ class User extends Authenticatable
         return $this->hasMany(Control::class);
     } */
 
+
+    // has many articles
+
+    public function articles(){
+        return $this->hasMany(Article::class);
+    }
 }
