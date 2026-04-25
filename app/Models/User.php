@@ -29,4 +29,17 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // user has carte (1)
+
+    public function carte(){
+        return $this->hasOne(Carte::class);
+    }
+
+    // user has control (*)
+
+    /* public function controls(){
+        return $this->hasMany(Control::class);
+    } */
+
 }
